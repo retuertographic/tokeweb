@@ -63,3 +63,11 @@ Fonts (self-hosted from the source): Manrope (variable), Roboto (variable), Anto
 - A Google Maps iframe exists in the office section's DOM but is not visible on the source page, so it was omitted.
 - Tablet (768–1024px) layout was not measured on the source; it uses reasonable intermediate stacking.
 - Review/testimonial content is a static snapshot (the source pulls Google reviews dynamically).
+
+## Publishing (GitHub Pages)
+
+`.github/workflows/deploy-pages.yml` builds a static export on every push to `main` and deploys it to GitHub Pages.
+
+- Local static build: `STATIC_EXPORT=1 NEXT_PUBLIC_BASE_PATH=/tokeweb npm run build:static` → `out/`.
+- `NEXT_PUBLIC_BASE_PATH` comes from `actions/configure-pages` (`/tokeweb` on `retuertographic.github.io`, empty once a custom domain is configured), so no code change is needed when switching to a custom domain.
+- `next/image` uses `src/lib/image-loader.ts` (serves `/public` files as-is with the base path); CSS background images are `--tk-img-*` variables set in `SiteShell.tsx`; fonts load through `next/font/local` (`fonts.ts`). Any new public asset referenced outside `next/image`/`next/link` must go through `asset()` from `src/lib/base-path.ts`.

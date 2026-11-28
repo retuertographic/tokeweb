@@ -1,14 +1,28 @@
 import Image from "next/image";
 import Link from "next/link";
 import "./toketuk.css";
+import type { CSSProperties } from "react";
+import { asset } from "@/lib/base-path";
 import { A, legalLinks } from "./data";
+import { anton, manrope, roboto } from "./fonts";
 import { FooterMenu } from "./FooterMenu";
 import { Header } from "./Header";
 
 /** Header + footer shared by every toketukcanarias.com page. */
+const img = (file: string) => `url("${asset(`${A}/images/${file}`)}")`;
+
+/** Background images used from CSS, resolved with the base path. */
+const imageVars = {
+  "--tk-img-hero": img("hero.jpg"),
+  "--tk-img-electric": img("electric-bg.jpg"),
+  "--tk-img-office": img("office.jpg"),
+  "--tk-img-office-m": img("office-mobile.jpg"),
+  "--tk-img-split": img("gallery-6.jpg"),
+} as CSSProperties;
+
 export function SiteShell({ children }: { children: React.ReactNode }) {
   return (
-    <div className="tk">
+    <div className={`tk ${manrope.variable} ${roboto.variable} ${anton.variable}`} style={imageVars}>
       <Header />
       <main>{children}</main>
       <footer>

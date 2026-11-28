@@ -1,23 +1,6 @@
-/* Styles for the toketukcanarias.com homepage clone. Scoped under .tk */
+/* Styles for the toketukcanarias.com clone. Scoped under .tk */
+/* Fonts come from next/font/local (fonts.ts); images from --tk-img-* vars set in SiteShell. */
 
-@font-face {
-  font-family: "TK Manrope";
-  src: url("/sites/toketukcanarias/fonts/manrope.woff2") format("woff2");
-  font-weight: 200 800;
-  font-display: swap;
-}
-@font-face {
-  font-family: "TK Roboto";
-  src: url("/sites/toketukcanarias/fonts/roboto.woff2") format("woff2");
-  font-weight: 100 900;
-  font-display: swap;
-}
-@font-face {
-  font-family: "TK Anton";
-  src: url("/sites/toketukcanarias/fonts/anton.woff2") format("woff2");
-  font-weight: 400;
-  font-display: swap;
-}
 
 .tk {
   --tk-sand: #f2e7df;
@@ -28,9 +11,9 @@
   --tk-green: #59e893;
   --tk-card: #f9fafa;
   --tk-card-text: #3f444b;
-  --tk-manrope: "TK Manrope", "Manrope", sans-serif;
-  --tk-roboto: "TK Roboto", "Roboto", sans-serif;
-  --tk-anton: "TK Anton", "Anton", sans-serif;
+  --tk-manrope: var(--tk-font-manrope), "Manrope", sans-serif;
+  --tk-roboto: var(--tk-font-roboto), "Roboto", sans-serif;
+  --tk-anton: var(--tk-font-anton), "Anton", sans-serif;
   --tk-system: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
   background: #fff;
   color: #333;
@@ -319,17 +302,17 @@
 }
 .tk-banner--hero {
   min-height: 721px;
-  --tk-bg: url("/sites/toketukcanarias/images/hero.jpg");
+  --tk-bg: var(--tk-img-hero);
 }
 .tk-banner--electric {
   margin-top: 80px;
   min-height: 751px;
-  --tk-bg: url("/sites/toketukcanarias/images/electric-bg.jpg");
+  --tk-bg: var(--tk-img-electric);
 }
 .tk-banner--office {
   margin-top: 80px;
   min-height: 680px;
-  --tk-bg: url("/sites/toketukcanarias/images/office.jpg");
+  --tk-bg: var(--tk-img-office);
 }
 .tk-banner__inner {
   max-width: 1140px;
@@ -1018,7 +1001,7 @@
 }
 .tk-split__img {
   flex: 1;
-  background: url("/sites/toketukcanarias/images/gallery-6.jpg") 100% 50% / cover no-repeat;
+  background: var(--tk-img-split) 100% 50% / cover no-repeat;
 }
 
 /* ---------- Footer ---------- */
@@ -1280,7 +1263,7 @@
   .tk-banner--office {
     min-height: 1233px;
     padding-top: 60px;
-    --tk-bg: url("/sites/toketukcanarias/images/office-mobile.jpg");
+    --tk-bg: var(--tk-img-office-m);
   }
   .tk-tours-title {
     padding: 40px 15px 10px;

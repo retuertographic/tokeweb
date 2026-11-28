@@ -49,7 +49,7 @@ export function Header() {
         <div className="tk-flags">
           {languages.map((lang) => (
             <button type="button" key={lang.code} title={lang.label} aria-label={lang.label}>
-              <Image src={`${A}/icons/flag-${lang.code}.svg`} alt={lang.code} width={18} height={18} unoptimized />
+              <Image src={`${A}/icons/flag-${lang.code}.svg`} alt={lang.code} width={18} height={18} />
             </button>
           ))}
         </div>
