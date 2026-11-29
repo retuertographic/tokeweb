@@ -8,6 +8,7 @@ import { SiteShell } from "./SiteShell";
 import { Turitop } from "./Turitop";
 import { testimonials } from "./data";
 import rawPages from "./pages.json";
+import { BASE_PATH, asset } from "@/lib/base-path";
 
 type Block =
   | { type: "turitop"; service: string }
@@ -42,8 +43,10 @@ export const pages = rawPages as unknown as Record<string, PageData>;
 const POST_SLUG = "puerto-de-la-cruz-5-razones-para-descubrir";
 
 /** Trusted HTML extracted (and whitelisted) from the source site by scripts/extract-toketukcanarias.py. */
+const withBase = (html: string) => html.replaceAll('href="/', `href="${BASE_PATH}/`);
+
 function Rich({ html, className }: { html: string; className?: string }) {
-  return <div className={`tk-rich${className ? ` ${className}` : ""}`} dangerouslySetInnerHTML={{ __html: html }} />;
+  return <div className={`tk-rich${className ? ` ${className}` : ""}`} dangerouslySetInnerHTML={{ __html: withBase(html) }} />;
 }
 
 function HeadingHtml({ html, className }: { html: string; className: string }) {
@@ -92,7 +95,7 @@ function TourPage({ page }: { page: PageData }) {
             {carousel && <Slideshow images={carousel.images} thumbs={carousel.thumbs} />}
             <div className="tk-rich">
               {texts.slice(1).map((t, i) => (
-                <div key={i} dangerouslySetInnerHTML={{ __html: t.html }} />
+                <div key={i} dangerouslySetInnerHTML={{ __html: withBase(t.html) }} />
               ))}
             </div>
           </div>
@@ -297,7 +300,7 @@ function BlogPage({ page }: { page: PageData }) {
         <h1 dangerouslySetInnerHTML={{ __html: title.html }} />
       </div>
       <div className="tk-blog__hero">
-        <div style={{ backgroundImage: `url(${page.hero})` }} role="img" aria-label="Tuk tuk frente a la costa de Puerto de la Cruz" />
+        <div style={{ backgroundImage: `url(${asset(page.hero ?? "")})` }} role="img" aria-label="Tuk tuk frente a la costa de Puerto de la Cruz" />
       </div>
       <div className="tk-blog__list">
         <PostCard />
@@ -312,7 +315,7 @@ function PostPage({ page }: { page: PageData }) {
   const content = of(page.blocks, "text")[0];
   return (
     <div className="tk-page tk-page--post">
-      <div className="tk-post__banner" style={{ backgroundImage: `url(${page.banner})` }}>
+      <div className="tk-post__banner" style={{ backgroundImage: `url(${asset(page.banner ?? "")})` }}>
         <h1 dangerouslySetInnerHTML={{ __html: title.html }} />
       </div>
       <div className="tk-post__body">
