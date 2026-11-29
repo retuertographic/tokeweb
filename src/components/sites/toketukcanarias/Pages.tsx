@@ -4,7 +4,6 @@ import "./pages.css";
 import { Carousel } from "./Carousel";
 import { Faq } from "./Faq";
 import { Slideshow } from "./Slideshow";
-import { SiteShell } from "./SiteShell";
 import { Turitop } from "./Turitop";
 import { testimonials } from "./data";
 import rawPages from "./pages.json";
@@ -353,8 +352,8 @@ export function SitePage({ slug }: { slug: string }) {
   const page = pages[slug];
   const Render = renderers[page.kind];
   return (
-    <SiteShell>
+    <>
       <Render page={page} />
-    </SiteShell>
+    </>
   );
 }

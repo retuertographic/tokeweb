@@ -22,12 +22,6 @@ export const nav: NavItem[] = [
   },
 ];
 
-export const languages = [
-  { code: "en", label: "English" },
-  { code: "de", label: "Deutsch" },
-  { code: "es", label: "Español" },
-] as const;
-
 export type Tour = { title: string; text: string; image: string; href: string };
 
 export const toursTenerife: Tour[][] = [

@@ -3,8 +3,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { A, languages, nav } from "./data";
+import { A, nav } from "./data";
 import { Icon } from "./Icon";
+import { LanguageSwitcher } from "./LanguageSwitcher";
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -46,13 +47,7 @@ export function Header() {
         <Link className="tk-book-btn" href="/tours/">
           Book online
         </Link>
-        <div className="tk-flags">
-          {languages.map((lang) => (
-            <button type="button" key={lang.code} title={lang.label} aria-label={lang.label}>
-              <Image src={`${A}/icons/flag-${lang.code}.svg`} alt={lang.code} width={18} height={18} />
-            </button>
-          ))}
-        </div>
+        <LanguageSwitcher />
       </div>
       {open && (
         <ul className="tk-mobile-menu" onClick={() => setOpen(false)}>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { asset } from "@/lib/base-path";
+import { SiteShell } from "@/components/sites/toketukcanarias/SiteShell";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -19,7 +20,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es" className="h-full antialiased">
-      <body className="min-h-full">{children}</body>
+      <body className="min-h-full">
+        <SiteShell>{children}</SiteShell>
+      </body>
     </html>
   );
 }
