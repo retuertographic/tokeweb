@@ -192,19 +192,20 @@
   align-items: center;
   gap: 28px;
 }
-.tk-flags button {
+/* GTranslate injects <a class="glink"><img></a>; round 18px flags as on the source. */
+.tk-flags .glink {
   display: inline-flex;
+  align-items: center;
+  margin: 0;
   padding: 0;
-  border: 0;
-  background: none;
-  cursor: pointer;
   line-height: 0;
 }
-.tk-flags img {
+.tk-flags .glink img {
   width: 18px;
   height: 18px;
   border-radius: 50%;
   object-fit: cover;
+  opacity: 1;
   box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15);
 }
 .tk-burger {
@@ -1176,7 +1177,7 @@
   .tk-flags {
     gap: 10px;
   }
-  .tk-flags img {
+  .tk-flags .glink img {
     width: 16px;
     height: 16px;
   }

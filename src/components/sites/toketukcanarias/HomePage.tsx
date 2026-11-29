@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { Carousel } from "./Carousel";
 import { Faq } from "./Faq";
-import { SiteShell } from "./SiteShell";
 import { Highlight } from "./Highlight";
 import { Icon } from "./Icon";
 import {
@@ -39,7 +38,7 @@ function ToursBlock({ island, rows }: { island: string; rows: Tour[][] }) {
     <>
       <div className="tk-sand tk-tours-title">
         <h3>
-          Nuestros Tours en <Highlight>{island}</Highlight>
+          <span>Nuestros Tours en</span> <Highlight>{island}</Highlight>
         </h3>
       </div>
       <div className="tk-sand tk-tour-rows">
@@ -61,7 +60,7 @@ function Stars() {
 
 export function HomePage() {
   return (
-    <SiteShell>
+    <>
 
       <>
         {/* Hero */}
@@ -69,7 +68,8 @@ export function HomePage() {
           <div className="tk-banner__inner">
             <div className="tk-glass tk-glass--hero">
               <h3 className="tk-glass__title">
-                ¡Explora <Highlight>Tenerife &amp; Gran Canaria</Highlight> como nunca antes lo habías hecho!
+                <span>¡Explora</span> <Highlight>Tenerife &amp; Gran Canaria</Highlight>{" "}
+                <span>como nunca antes lo habías hecho!</span>
               </h3>
               <h4 className="tk-glass__lead">
                 Súbete a uno de nuestros tuk tuks y descubre los rincones con más encanto, secretos escondidos y
@@ -91,7 +91,7 @@ export function HomePage() {
           <div className="tk-banner__inner">
             <div className="tk-glass tk-glass--electric">
               <h3 className="tk-glass__title">
-                <Highlight>100% Eléctrico.</Highlight> 100% Alma Canaria.
+                <Highlight>100% Eléctrico.</Highlight> <span>100% Alma Canaria.</span>
               </h3>
               <p className="tk-glass__lead">
                 Vive Tenerife de una forma diferente: a bordo de nuestros tuk tuks 100% eléctricos, silenciosos,
@@ -216,7 +216,7 @@ export function HomePage() {
           <div className="tk-banner__inner">
             <div className="tk-glass tk-glass--office">
               <h3 className="tk-glass__title">
-                Nuestra Oficina en <Highlight>Santa Cruz</Highlight>
+                <span>Nuestra Oficina en</span> <Highlight>Santa Cruz</Highlight>
               </h3>
               <p className="tk-glass__lead">
                 Encuéntranos en el corazón de Santa Cruz de Tenerife, en el Centro Comercial Nuestra Señora de África.
@@ -267,6 +267,6 @@ export function HomePage() {
         </section>
       </>
 
-    </SiteShell>
+    </>
   );
 }
