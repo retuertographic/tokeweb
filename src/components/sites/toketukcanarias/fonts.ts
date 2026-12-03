@@ -12,10 +12,14 @@ export const roboto = localFont({
   weight: "100 900",
   variable: "--tk-font-roboto",
   display: "swap",
+  // Not used in the first screen's largest content: don't compete with the hero image.
+  preload: false,
 });
 export const anton = localFont({
   src: "../../../../public/sites/toketukcanarias/fonts/anton.woff2",
   weight: "400",
   variable: "--tk-font-anton",
   display: "swap",
+  // Footer headings only.
+  preload: false,
 });
