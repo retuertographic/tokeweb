@@ -19,6 +19,17 @@ export function Turitop({ service }: { service: string }) {
     document.body.appendChild(s);
   }, [service]);
 
+  // The loader injects an untitled iframe: name it for screen readers (WCAG frame-title).
+  useEffect(() => {
+    const box = document.querySelector(".tk-booking");
+    if (!box) return;
+    const name = () => box.querySelectorAll("iframe:not([title])").forEach((f) => f.setAttribute("title", "Reserva online del tour (TuriTop)"));
+    const mo = new MutationObserver(name);
+    mo.observe(box, { childList: true, subtree: true });
+    name();
+    return () => mo.disconnect();
+  }, [service]);
+
   return (
     <div className="tk-booking">
       <div className="load-turitop" data-service={service} data-lang="es" data-embed="box" />
