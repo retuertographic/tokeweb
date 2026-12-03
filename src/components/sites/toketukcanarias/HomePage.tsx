@@ -20,7 +20,7 @@ import {
 
 function TourCard({ tour }: { tour: Tour }) {
   return (
-    <Link className="tk-card" href={tour.href}>
+    <Link prefetch={false} className="tk-card" href={tour.href}>
       <div className="tk-card__img">
         <Image src={tour.image} alt="" fill sizes="(max-width: 767px) 100vw, 650px" />
       </div>
@@ -67,15 +67,15 @@ export function HomePage() {
         <section className="tk-banner tk-banner--hero">
           <div className="tk-banner__inner">
             <div className="tk-glass tk-glass--hero">
-              <h3 className="tk-glass__title">
+              <h1 className="tk-glass__title">
                 <span>¡Explora</span> <Highlight>Tenerife &amp; Gran Canaria</Highlight>{" "}
                 <span>como nunca antes lo habías hecho!</span>
-              </h3>
+              </h1>
               <h4 className="tk-glass__lead">
                 Súbete a uno de nuestros tuk tuks y descubre los rincones con más encanto, secretos escondidos y
                 monumentos.
               </h4>
-              <Link className="tk-grad-btn" href="/tours/">
+              <Link prefetch={false} className="tk-grad-btn" href="/tours/">
                 <Icon name="mapPin" />
                 Ver tours
               </Link>
@@ -87,7 +87,7 @@ export function HomePage() {
         <ToursBlock island="Gran Canaria" rows={toursGranCanaria} />
 
         {/* 100% eléctrico */}
-        <section className="tk-banner tk-banner--electric">
+        <section className="tk-banner tk-banner--electric" data-lazy-bg>
           <div className="tk-banner__inner">
             <div className="tk-glass tk-glass--electric">
               <h3 className="tk-glass__title">
@@ -106,6 +106,7 @@ export function HomePage() {
               alt="Tuk tuk eléctrico de Toke Tuk Canarias"
               width={688}
               height={688}
+              sizes="(max-width: 767px) 320px, 388px"
             />
           </div>
         </section>
@@ -143,9 +144,9 @@ export function HomePage() {
             {googleReviews.map((r) => (
               <article className="tk-greview" key={r.name}>
                 <a className="tk-greview__avatar" href={GOOGLE_REVIEWS_URL} target="_blank" rel="noopener noreferrer">
-                  <Image src={`${A}/avatars/${r.avatar}.png`} alt={r.name} width={80} height={80} />
+                  <Image src={`${A}/avatars/${r.avatar}.png`} alt={r.name} width={80} height={80} sizes="80px" />
                 </a>
-                <Image className="tk-greview__google" src={`${A}/icons/google.png`} alt="google" width={20} height={20} />
+                <Image className="tk-greview__google" src={`${A}/icons/google.png`} alt="google" width={20} height={20} sizes="20px" />
                 <a className="tk-greview__name" href={GOOGLE_REVIEWS_URL} target="_blank" rel="noopener noreferrer">
                   {r.name}
                 </a>
@@ -212,7 +213,7 @@ export function HomePage() {
         </section>
 
         {/* Oficina */}
-        <section className="tk-banner tk-banner--office">
+        <section className="tk-banner tk-banner--office" data-lazy-bg>
           <div className="tk-banner__inner">
             <div className="tk-glass tk-glass--office">
               <h3 className="tk-glass__title">

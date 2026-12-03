@@ -2,12 +2,14 @@ import Image from "next/image";
 import Link from "next/link";
 import "./pages.css";
 import { Carousel } from "./Carousel";
+import { MapEmbed } from "./Consent";
 import { Faq } from "./Faq";
 import { Slideshow } from "./Slideshow";
 import { Turitop } from "./Turitop";
 import { testimonials } from "./data";
 import rawPages from "./pages.json";
-import { BASE_PATH, asset } from "@/lib/base-path";
+import { BASE_PATH } from "@/lib/base-path";
+import { imageUrl } from "@/lib/images";
 
 type Block =
   | { type: "turitop"; service: string }
@@ -48,8 +50,8 @@ function Rich({ html, className }: { html: string; className?: string }) {
   return <div className={`tk-rich${className ? ` ${className}` : ""}`} dangerouslySetInnerHTML={{ __html: withBase(html) }} />;
 }
 
-function HeadingHtml({ html, className }: { html: string; className: string }) {
-  return <h2 className={className} dangerouslySetInnerHTML={{ __html: html }} />;
+function HeadingHtml({ html, className, as: Tag = "h2" }: { html: string; className: string; as?: "h1" | "h2" }) {
+  return <Tag className={className} dangerouslySetInnerHTML={{ __html: html }} />;
 }
 
 const of = <T extends Block["type"]>(blocks: Block[], type: T) =>
@@ -88,7 +90,7 @@ function TourPage({ page }: { page: PageData }) {
       {turitop && <Turitop service={turitop.service} />}
       <section className="tk-gray">
         <div className="tk-gray__inner">
-          <HeadingHtml html={headings[0].html} className="tk-h2-bold" />
+          <HeadingHtml as="h1" html={headings[0].html} className="tk-h2-bold" />
           {texts[0] && <Rich html={texts[0].html} className="tk-tour__intro" />}
           <div className="tk-tour__grid">
             {carousel && <Slideshow images={carousel.images} thumbs={carousel.thumbs} />}
@@ -99,7 +101,7 @@ function TourPage({ page }: { page: PageData }) {
             </div>
           </div>
           {mapTitle && <HeadingHtml html={mapTitle.html} className="tk-h2-bold tk-tour__map-title" />}
-          {map && <iframe className="tk-map" src={map.src} title="Lugar de salida" loading="lazy" />}
+          {map && <MapEmbed src={map.src} title="Lugar de salida" />}
         </div>
       </section>
       {faqs.length > 0 && (
@@ -131,13 +133,13 @@ function ListingPage({ page }: { page: PageData }) {
   return (
     <div className="tk-page tk-page--listing">
       <div className="tk-listing">
-        <HeadingHtml html={pageTitle} className="tk-listing__title" />
+        <HeadingHtml as="h1" html={pageTitle} className="tk-listing__title" />
         {groups.map((g) => (
           <section key={g.title}>
             <HeadingHtml html={g.title} className="tk-listing__sub" />
             <div className={`tk-listing__grid tk-listing__grid--${Math.min(g.cards.length, 3)}`}>
               {g.cards.map((c) => (
-                <Link className="tk-lcard" href={c.href} key={c.href}>
+                <Link prefetch={false} className="tk-lcard" href={c.href} key={c.href}>
                   <div className="tk-lcard__img">
                     <Image src={c.image} alt="" fill sizes="317px" />
                   </div>
@@ -166,7 +168,7 @@ function LegalPage({ page }: { page: PageData }) {
   return (
     <div className="tk-page tk-page--legal">
       <div className="tk-legal">
-        <HeadingHtml html={title.html} className="tk-legal__title" />
+        <HeadingHtml as="h1" html={title.html} className="tk-legal__title" />
         {of(page.blocks, "text").map((t, i) => (
           <Rich key={i} html={t.html} />
         ))}
@@ -190,7 +192,7 @@ function AboutPage({ page }: { page: PageData }) {
   return (
     <div className="tk-page tk-page--about">
       <div className="tk-about-page">
-        <HeadingHtml html={title.html} className="tk-about-page__title" />
+        <HeadingHtml as="h1" html={title.html} className="tk-about-page__title" />
         <div className="tk-about-row">
           <div>
             <h2 dangerouslySetInnerHTML={{ __html: sub.html }} />
@@ -220,7 +222,7 @@ function CollabPage({ page }: { page: PageData }) {
     <div className="tk-page tk-page--collab">
       <div className="tk-collab">
         <div>
-          <h2 dangerouslySetInnerHTML={{ __html: title.html }} />
+          <h1 dangerouslySetInnerHTML={{ __html: title.html }} />
           <Rich html={text.html} />
         </div>
         <div className="tk-collab__side">
@@ -243,7 +245,7 @@ function ThanksPage({ page }: { page: PageData }) {
   return (
     <div className="tk-page tk-page--thanks">
       <section className="tk-thanks">
-        <HeadingHtml html={title.html} className="tk-h2-bold" />
+        <HeadingHtml as="h1" html={title.html} className="tk-h2-bold" />
         <div className="tk-tour__grid">
           {carousel && <Slideshow images={carousel.images} thumbs={false} />}
           <Rich html={text.html} />
@@ -259,7 +261,7 @@ function SoonPage({ page }: { page: PageData }) {
   return (
     <div className="tk-page tk-page--soon">
       <div className="tk-soon">
-        <h2 dangerouslySetInnerHTML={{ __html: title.html }} />
+        <h1 dangerouslySetInnerHTML={{ __html: title.html }} />
         <Image src={image.src} alt="Descubre Tenerife como nunca antes – Reserva online" width={image.w} height={image.h} sizes="(max-width: 1160px) 100vw, 1140px" />
       </div>
     </div>
@@ -272,18 +274,18 @@ function PostCard() {
   const title = of(post.blocks, "heading")[0];
   return (
     <article className="tk-post-card">
-      <Link className="tk-post-card__img" href={href}>
+      <Link prefetch={false} className="tk-post-card__img" href={href}>
         {post.thumb && <Image src={post.thumb} alt="" fill sizes="(max-width: 767px) 100vw, 467px" />}
       </Link>
       <div className="tk-post-card__body">
         <h3>
-          <Link href={href} dangerouslySetInnerHTML={{ __html: title.html }} />
+          <Link prefetch={false} href={href} dangerouslySetInnerHTML={{ __html: title.html }} />
         </h3>
         <div className="tk-post-card__meta">
           {post.author} - {post.listDate}
         </div>
         <p>{post.excerpt}</p>
-        <Link className="tk-post-card__more" href={href}>
+        <Link prefetch={false} className="tk-post-card__more" href={href}>
           Lee más
         </Link>
       </div>
@@ -299,7 +301,7 @@ function BlogPage({ page }: { page: PageData }) {
         <h1 dangerouslySetInnerHTML={{ __html: title.html }} />
       </div>
       <div className="tk-blog__hero">
-        <div style={{ backgroundImage: `url(${asset(page.hero ?? "")})` }} role="img" aria-label="Tuk tuk frente a la costa de Puerto de la Cruz" />
+        <div style={{ backgroundImage: `url(${imageUrl(page.hero ?? "", 1920)})` }} role="img" aria-label="Tuk tuk frente a la costa de Puerto de la Cruz" />
       </div>
       <div className="tk-blog__list">
         <PostCard />
@@ -314,7 +316,7 @@ function PostPage({ page }: { page: PageData }) {
   const content = of(page.blocks, "text")[0];
   return (
     <div className="tk-page tk-page--post">
-      <div className="tk-post__banner" style={{ backgroundImage: `url(${asset(page.banner ?? "")})` }}>
+      <div className="tk-post__banner" style={{ backgroundImage: `url(${imageUrl(page.banner ?? "", 1920)})` }}>
         <h1 dangerouslySetInnerHTML={{ __html: title.html }} />
       </div>
       <div className="tk-post__body">

@@ -2,28 +2,35 @@ import Image from "next/image";
 import Link from "next/link";
 import "./toketuk.css";
 import type { CSSProperties } from "react";
-import { asset } from "@/lib/base-path";
+import { imageUrl } from "@/lib/images";
 import { A, legalLinks } from "./data";
 import { anton, manrope, roboto } from "./fonts";
+import { ConsentProvider, CookieSettingsLink } from "./Consent";
 import { FooterMenu } from "./FooterMenu";
 import { Header } from "./Header";
+import { LazyBackgrounds } from "./LazyBackgrounds";
 
 /** Header + footer shared by every toketukcanarias.com page. */
-const img = (file: string) => `url("${asset(`${A}/images/${file}`)}")`;
+const img = (file: string, width: number) => `url("${imageUrl(`${A}/images/${file}`, width)}")`;
 
-/** Background images used from CSS, resolved with the base path. */
+/** Background images used from CSS (desktop + mobile sizes), resolved with the base path. */
 const imageVars = {
-  "--tk-img-hero": img("hero.jpg"),
-  "--tk-img-electric": img("electric-bg.jpg"),
-  "--tk-img-office": img("office.jpg"),
-  "--tk-img-office-m": img("office-mobile.jpg"),
-  "--tk-img-split": img("gallery-6.jpg"),
+  "--tk-img-hero": img("hero.jpg", 1920),
+  "--tk-img-hero-m": img("hero.jpg", 1280),
+  "--tk-img-electric": img("electric-bg.jpg", 1920),
+  "--tk-img-electric-m": img("electric-bg.jpg", 1280),
+  "--tk-img-office": img("office.jpg", 1920),
+  "--tk-img-office-m": img("office-mobile.jpg", 1280),
+  "--tk-img-split": img("gallery-6.jpg", 960),
+  "--tk-img-split-m": img("gallery-6.jpg", 640),
 } as CSSProperties;
 
 export function SiteShell({ children }: { children: React.ReactNode }) {
   return (
     <div className={`tk ${manrope.variable} ${roboto.variable} ${anton.variable}`} style={imageVars}>
+      <ConsentProvider>
       <Header />
+      <LazyBackgrounds />
       <main>{children}</main>
       <footer>
         <section className="tk-split">
@@ -32,16 +39,16 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
               Descubre Tenerife &amp; GRAN CANARIA <span aria-hidden="true">🌴</span>
             </h6>
             <h3 className="tk-split__title">Las islas canarias - con mil paisajes y un alma única.</h3>
-            <Link className="tk-split__link" href="/tours/">
+            <Link prefetch={false} className="tk-split__link" href="/tours/">
               Reservar Online ⟶
             </Link>
           </div>
-          <div className="tk-split__img" role="img" aria-label="Flota de tuk tuks eléctricos" />
+          <div className="tk-split__img" data-lazy-bg role="img" aria-label="Flota de tuk tuks eléctricos" />
         </section>
 
         <div className="tk-footer">
-          <Link className="tk-footer__logo" href="/" aria-label="Toke Tuk Canarias">
-            <Image src={`${A}/images/logo.png`} alt="" width={675} height={225} />
+          <Link prefetch={false} className="tk-footer__logo" href="/" aria-label="Toke Tuk Canarias">
+            <Image src={`${A}/images/logo.png`} alt="" width={675} height={225} sizes="(max-width: 767px) 302px, 276px" />
           </Link>
           <div>
             <h4>Contacto</h4>
@@ -61,14 +68,18 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
             <ul className="tk-footer__links">
               {legalLinks.map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href}>{l.label}</Link>
+                  <Link prefetch={false} href={l.href}>{l.label}</Link>
                 </li>
               ))}
+              <li>
+                <CookieSettingsLink />
+              </li>
             </ul>
           </div>
         </div>
         <div className="tk-footer__bottom">Toke Tuk Canarias © 2026 – Todos los derechos reservados</div>
       </footer>
+      </ConsentProvider>
     </div>
   );
 }
