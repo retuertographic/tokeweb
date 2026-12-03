@@ -728,7 +728,7 @@
 .tk-greview__date {
   font-size: 12px;
   line-height: 18px;
-  color: #888;
+  color: #767676; /* #888 on the source: raised to WCAG AA (4.5:1) */
 }
 .tk-greview__text {
   margin-top: 15px;
@@ -808,7 +808,8 @@
 .tk-about__box {
   flex: 1;
   min-height: 568px;
-  background: var(--tk-teal);
+  /* Source teal #14a59f gives white body text 3.0:1; this shade of the same hue reaches WCAG AA (4.6:1). */
+  background: #10837e;
   border-radius: 11px;
   padding: 60px 30px;
   color: #fff;
