@@ -19,6 +19,9 @@ type ConsentState = {
 };
 
 const KEY = "tk-consent-v1";
+
+/** Inline <head> script: hide the server-rendered banner before first paint when a choice is stored. */
+export const CONSENT_BOOT_SCRIPT = `try{if(localStorage.getItem("${KEY}"))document.documentElement.classList.add("tk-consented")}catch(e){}`;
 const ConsentContext = createContext<ConsentState>({ choice: null, functional: false, setFunctional: () => {}, openSettings: () => {} });
 
 export const useConsent = () => useContext(ConsentContext);
@@ -34,14 +37,12 @@ function readChoice(): Choice | null {
 
 export function ConsentProvider({ children }: { children: React.ReactNode }) {
   const [choice, setChoice] = useState<Choice | null>(null);
-  const [ready, setReady] = useState(false);
   const [settings, setSettings] = useState(false);
 
   useEffect(() => {
     // Read the stored choice after hydration (localStorage is browser-only).
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setChoice(readChoice());
-    setReady(true);
   }, []);
 
   const setFunctional = useCallback((on: boolean) => {
@@ -58,7 +59,8 @@ export function ConsentProvider({ children }: { children: React.ReactNode }) {
   return (
     <ConsentContext.Provider value={value}>
       {children}
-      {ready && !choice && !settings && <CookieBanner onAccept={() => setFunctional(true)} onReject={() => setFunctional(false)} onSettings={() => setSettings(true)} />}
+      {/* Server-rendered so it paints with the page; CONSENT_BOOT_SCRIPT hides it before paint once a choice exists. */}
+      {!choice && !settings && <CookieBanner onAccept={() => setFunctional(true)} onReject={() => setFunctional(false)} onSettings={() => setSettings(true)} />}
       {settings && <CookieSettings initial={!!choice?.functional} onSave={setFunctional} onClose={() => setSettings(false)} />}
     </ConsentContext.Provider>
   );
