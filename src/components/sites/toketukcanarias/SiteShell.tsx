@@ -16,7 +16,8 @@ const img = (file: string, width: number) => `url("${imageUrl(`${A}/images/${fil
 /** Background images used from CSS (desktop + mobile sizes), resolved with the base path. */
 const imageVars = {
   "--tk-img-hero": img("hero.jpg", 1920),
-  "--tk-img-hero-m": img("hero.jpg", 1280),
+  // Phones only show a central strip of the hero: a pre-cropped file keeps full detail at a fraction of the weight.
+  "--tk-img-hero-m": img("hero-mobile.jpg", 384),
   "--tk-img-electric": img("electric-bg.jpg", 1920),
   "--tk-img-electric-m": img("electric-bg.jpg", 1280),
   "--tk-img-office": img("office.jpg", 1920),
