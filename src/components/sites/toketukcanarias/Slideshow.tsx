@@ -33,7 +33,7 @@ export function Slideshow({ images, thumbs = true }: { images: string[]; thumbs?
         <div className="tk-slideshow__track" style={{ transform: `translateX(-${index * 100}%)` }}>
           {images.map((src, i) => (
             <div className="tk-slideshow__slide" key={src} aria-hidden={i !== index}>
-              <Image src={src} alt="" fill sizes="(max-width: 767px) 100vw, 550px" priority={i === 0} />
+              <Image src={src} alt="" fill sizes="(max-width: 767px) 100vw, 550px" />
             </div>
           ))}
         </div>

@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import { asset } from "@/lib/base-path";
 import { SiteShell } from "@/components/sites/toketukcanarias/SiteShell";
+import { HOME_DESCRIPTION, HOME_TITLE, SITE_NAME, SITE_URL } from "@/components/sites/toketukcanarias/seo";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "TokeTuk Canarias - Descubre Tenerife en Tuk Tuk - TokeTuk Canarias",
-  description:
-    "Tours en tuk tuk 100% eléctricos por Tenerife y Gran Canaria. Descubre los rincones con más encanto, secretos escondidos y monumentos.",
+  metadataBase: new URL(`${SITE_URL}/`),
+  title: HOME_TITLE,
+  description: HOME_DESCRIPTION,
+  applicationName: SITE_NAME,
   icons: {
     icon: asset("/sites/toketukcanarias/icons/favicon.png"),
     apple: asset("/sites/toketukcanarias/icons/apple-touch-icon.png"),
