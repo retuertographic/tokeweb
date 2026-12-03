@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Carousel } from "./Carousel";
 import { Faq } from "./Faq";
+import { imageUrl } from "@/lib/images";
 import { Highlight } from "./Highlight";
 import { Icon } from "./Icon";
 import {
@@ -63,6 +64,9 @@ export function HomePage() {
     <>
 
       <>
+        {/* The hero background is the largest paint (LCP): fetch the right size first. React hoists these to <head>. */}
+        <link rel="preload" as="image" href={imageUrl(`${A}/images/hero.jpg`, 1280)} media="(max-width: 767px)" fetchPriority="high" />
+        <link rel="preload" as="image" href={imageUrl(`${A}/images/hero.jpg`, 1920)} media="(min-width: 768px)" fetchPriority="high" />
         {/* Hero */}
         <section className="tk-banner tk-banner--hero">
           <div className="tk-banner__inner">
