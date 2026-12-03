@@ -1107,6 +1107,9 @@
 }
 
 /* ---------- Cookie consent (layout of the source's CookieYes box) ---------- */
+.tk-consented .tk-cookie {
+  display: none;
+}
 .tk-cookie {
   position: fixed;
   left: 40px;
