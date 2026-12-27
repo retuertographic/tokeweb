@@ -8,6 +8,13 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://retuertogr
 export const SITE_NAME = "TokeTuk Canarias";
 export const OG_IMAGE = "/sites/toketukcanarias/og.jpg";
 
+/**
+ * This copy is a test site: search engines are asked not to list it. Set to
+ * `false` when it goes live on the client's domain. Do not block it in
+ * robots.txt: crawlers must be able to read the noindex tag.
+ */
+export const HIDE_FROM_SEARCH = true;
+
 /** Pages kept out of search results (booking confirmation, placeholder). */
 export const NOINDEX = new Set(["gracias-por-su-compra", "construction"]);
 
